@@ -19,8 +19,20 @@ steht danach als Video und Podcast zur Verfügung.
               providers="claude,chatgpt,copy"><a href="/episoden.txt">Alle Folgen als Text für deine KI</a></talk-it-over>
 </p>
 
-## Nächste Folge: Offen
+## Nächste Folge: 2026-12-04 REST: Integration wie im Web
 
+Kommunikation zwischen Softwaresystemen findet heute häufig über HTTP
+statt. Und nicht selten wird das dann als REST bezeichnet. Doch REST
+ist weit mehr als HTTP oder eine Sammlung von Konventionen für APIs:
+Es ist ein Architekturstil, der die Grundlage des Webs bildet.
+
+REST beschreibt Prinzipien, die es ermöglichen, ein verteiltes System
+zu bauen, das skalierbar, flexibel und evolutionsfähig ist. Das Web
+ist das wohl größte und erfolgreichste Beispiel dafür.
+
+In dieser Episode schauen wir uns an, was REST tatsächlich ausmacht,
+welche Prinzipien dahinterstecken und warum sie für die Architektur
+verteilter Systeme auch heute noch relevant sind.
 
 <!-- { include youtube.html -->
 <!-- 	youtube-video-id="5c4kdA4pwkQ" -->
