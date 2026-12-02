@@ -34,17 +34,17 @@ In dieser Episode schauen wir uns an, was REST tatsächlich ausmacht,
 welche Prinzipien dahinterstecken und warum sie für die Architektur
 verteilter Systeme auch heute noch relevant sind.
 
-<!-- { include youtube.html -->
-<!-- 	youtube-video-id="5c4kdA4pwkQ" -->
-<!--     image-url="/thumbnails/folge348.png" %} -->
+{% include youtube.html
+	youtube-video-id="OD3BnY2tjsg"
+    image-url="/thumbnails/folge349.png" %}
 
-<!--  <section id="content-links"> -->
-<!--  	<a href="https://www.youtube.com/@EberhardWolff">YouTube Channel</a> -->
-<!--  	<a href="https://www.linkedin.com/events/7531401318926553094">LinkedIn</a> -->
-<!--  	<a href="https://www.twitch.tv/ebrwolff">Twitch</a> -->
-<!--  </section> -->
+ <section id="content-links">
+ 	<a href="https://www.youtube.com/@EberhardWolff">YouTube Channel</a>
+ 	<a href="https://www.linkedin.com/events/7533943999863259136">LinkedIn</a>
+ 	<a href="https://www.twitch.tv/ebrwolff">Twitch</a>
+ </section>
 
-<!-- [Event bei treff.tech](https://treff.tech/events/e9623412-dfb6-4efb-b5d3-aea156145bef) -->
+[Event bei treff.tech](https://treff.tech/events/e9623412-dfb6-4efb-b5d3-aea156145bef)
 
 ## Der Stream bei Konferenzen und Trainings
 
