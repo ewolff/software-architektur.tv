@@ -46,6 +46,53 @@ verteilter Systeme auch heute noch relevant sind.
 
 [Event bei treff.tech](https://treff.tech/events/45450501-f03f-4680-b38d-61dc958c5902)
 
+## 2026-12-08 19:15 CET Prompt oder Praxis - Wer hat's gesagt? Das KI-Quiz zu Fragen rund um Software-Architektur von den IT-Tagen
+
+Dies ist mehr als ein Quiz; es ist eine kritische Meta-Diskussion über die Zukunft der Software-Entwicklung
+
+In einer Welt, in der die Antwort auf nahezu jede Frage vermeintlich
+sofort verfügbar ist – ob durch Suchmaschinen oder einem Large
+Language Model (LLM) – steht menschliche Expertise vor einer neuen
+Herausforderung.
+
+Was macht eine gute Architektur aus? Ist es die optimale Lösung nach
+dem Algorithmus, oder das Wissen und Bauchgefühl erfahrener
+Architekt:innen, das über Jahrzehnte gewachsen ist?
+"Software-Architektur im Stream" bringt dieses Spannungsfeld auf die
+IT-Tage. Die Teilnehmernden werden nicht nur Wissen testen, sondern
+auch ihre kritische Denkfähigkeit im Angesicht perfekter, aber
+möglicherweise unpassender Algorithmus-Antworten schärfen.
+
+
+Wir präsentieren klassische Fragen aus dem Feld der
+Software-Architektur  und zu jeder Frage liegen zwei Antworten vor:
+die Originalantwort menschlicher Expert:innen und eine vielleicht
+perfekt formulierte, aber potenziell fehlerhafte LLM-Antwort.
+
+
+Das Publikum (vor Ort und online) darf raten: Ist
+Architekt:innenerfahrung oder der Algorithmus am Zug? Nach jeder
+Auflösung gibt es eine kurze Diskussion. Wir analysieren nicht nur, ob
+die KI falsch liegt, sondern warum sie falsch liegt – oft weil ihr
+Kontext fehlt, weil ihre Antwort zu generisch ist oder weil ihr
+"perfekter" Code-Block keinen realen betrieblichen Kompromiss
+berücksichtigt. Dies ist mehr als ein Quiz; es ist eine kritische
+Meta-Diskussion über die Zukunft der Software-Entwicklung: Wann ist
+das Wissen eines Menschen unersetzlich und wann genügt der Prompt? Für
+alle, die wissen wollen, wie man zwischen den Lines of Codes denkt.
+
+{% include youtube.html
+	youtube-video-id="I7Vsc5bNLcQ"
+    image-url="/thumbnails/folge350.png" %}
+
+ <section id="content-links">
+ 	<a href="https://www.youtube.com/@EberhardWolff">YouTube Channel</a>
+ 	<a href="https://www.linkedin.com/events/7534218209474928640">LinkedIn</a>
+ 	<a href="https://www.twitch.tv/ebrwolff">Twitch</a>
+ </section>
+
+[Event bei treff.tech](https://treff.tech/events/a87285f5-4cd8-4db7-a9b1-e767ea592ddf)
+
 ## Der Stream bei Konferenzen und Trainings
 
 Wir werden von einigen Konferenzen und Trainings unterstützt und haben auch Rabatt-Codes:
