@@ -44,7 +44,7 @@ verteilter Systeme auch heute noch relevant sind.
  	<a href="https://www.twitch.tv/ebrwolff">Twitch</a>
  </section>
 
-[Event bei treff.tech](https://treff.tech/events/e9623412-dfb6-4efb-b5d3-aea156145bef)
+[Event bei treff.tech](https://treff.tech/events/45450501-f03f-4680-b38d-61dc958c5902)
 
 ## Der Stream bei Konferenzen und Trainings
 
