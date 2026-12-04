@@ -19,33 +19,6 @@ steht danach als Video und Podcast zur Verfügung.
               providers="claude,chatgpt,copy"><a href="/episoden.txt">Alle Folgen als Text für deine KI</a></talk-it-over>
 </p>
 
-## Nächste Folge: 2026-12-04 REST: Integration wie im Web
-
-Kommunikation zwischen Softwaresystemen findet heute häufig über HTTP
-statt. Und nicht selten wird das dann als REST bezeichnet. Doch REST
-ist weit mehr als HTTP oder eine Sammlung von Konventionen für APIs:
-Es ist ein Architekturstil, der die Grundlage des Webs bildet.
-
-REST beschreibt Prinzipien, die es ermöglichen, ein verteiltes System
-zu bauen, das skalierbar, flexibel und evolutionsfähig ist. Das Web
-ist das wohl größte und erfolgreichste Beispiel dafür.
-
-In dieser Episode schauen wir uns an, was REST tatsächlich ausmacht,
-welche Prinzipien dahinterstecken und warum sie für die Architektur
-verteilter Systeme auch heute noch relevant sind.
-
-{% include youtube.html
-	youtube-video-id="OD3BnY2tjsg"
-    image-url="/thumbnails/folge349.png" %}
-
- <section id="content-links">
- 	<a href="https://www.youtube.com/@EberhardWolff">YouTube Channel</a>
- 	<a href="https://www.linkedin.com/events/7533943999863259136">LinkedIn</a>
- 	<a href="https://www.twitch.tv/ebrwolff">Twitch</a>
- </section>
-
-[Event bei treff.tech](https://treff.tech/events/45450501-f03f-4680-b38d-61dc958c5902)
-
 ## 2026-12-08 19:15 CET Prompt oder Praxis - Wer hat's gesagt? Das KI-Quiz zu Fragen rund um Software-Architektur von den IT-Tagen
 
 Dies ist mehr als ein Quiz; es ist eine kritische Meta-Diskussion über die Zukunft der Software-Entwicklung
