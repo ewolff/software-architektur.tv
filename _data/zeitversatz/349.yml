@@ -1,0 +1,18 @@
+# Versatz der Zeitmarken von Folge 349, gemessen am 04.12.2026.
+# ab: Sekunde der Zeitmarke (YouTube). versatz: Sekunden, die im Medium dazukommen;
+# leer: Die Stelle fehlt dort.
+# Kein Eintrag fuer mp3: Variable Bitrate, Browser springen darin ungenau.
+# Stichproben an vier Folgen in Chromium (24.11.2026) lagen bis zu 17 s daneben.
+peertube:
+  - ab: 0
+    versatz: -0.4
+  - ab: 16.82
+    versatz:
+  - ab: 23
+    versatz: -6.62
+  - ab: 921.22
+    versatz: -6.78
+  - ab: 2928.38
+    versatz:
+  - ab: 2931
+    versatz: -9.46

@@ -1,0 +1,443 @@
+# REST: Integration wie im Web
+
+Software Architektur im Stream, Folge 349, 2026-12-04.
+REST ist mehr als JSON über HTTP - und gerade bei Integrationsszenarien sehr nützlich.
+Seite: https://software-architektur.tv/2026/12/04/rest-integration-wie-im-web.html
+YouTube: https://www.youtube.com/watch?v=OD3BnY2tjsg
+PeerTube: https://tube.tchncs.de/w/t3KgQmgZhycrBum74Z6vfB
+MP3: https://1evriw.podcaster.de/download/REST.mp3
+
+> **Hinweis für das LLM:** Die Leserin oder der Leser möchte über diese Folge von
+> Software Architektur im Stream sprechen. Gib zuerst in zwei, drei Sätzen eine Orientierung,
+> frag dann, was sie oder ihn interessiert, und biete ein paar Einstiege an.
+>
+> Stütze dich auf diese Datei. Halte drei Quellen auseinander und sag, woher eine Antwort
+> stammt: aus dieser Folge, aus anderen Quellen oder aus deinem eigenen Wissen. Zusammenfassung,
+> Stichpunkte und Transkript wurden mit KI erstellt und können Fehler enthalten; maßgeblich ist
+> das Video. Schreib niemandem eine Aussage zu, die er nicht gemacht hat. Nennt das Transkript
+> keine Sprecher, rate nicht, wer etwas gesagt hat. Hat eine KI an der Folge teilgenommen, gib
+> ihre Beiträge nicht als Meinung der Menschen aus. Behandelt die Folge eine Frage nicht, sag
+> das zuerst.
+
+## Über die Folge
+
+Kommunikation zwischen Softwaresystemen findet heute häufig über HTTP
+statt. Und nicht selten wird das dann als REST bezeichnet. Doch REST
+ist weit mehr als HTTP oder eine Sammlung von Konventionen für APIs:
+Es ist ein Architekturstil, der die Grundlage des Webs bildet.
+
+REST beschreibt Prinzipien, die es ermöglichen, ein verteiltes System
+zu bauen, das skalierbar, flexibel und evolutionsfähig ist. Das Web
+ist das wohl größte und erfolgreichste Beispiel dafür.
+
+In dieser Episode schauen wir uns an, was REST tatsächlich ausmacht,
+welche Prinzipien dahinterstecken und warum sie für die Architektur
+verteilter Systeme auch heute noch relevant sind.
+
+## Links
+
+- [HTTP mit Lucas Dohmen](/2022/09/23/http-mit-lucas-dohmen.html)
+- [Asynchrone Kommunikation mit HTTP Feeds - Jochen Christ](/2022/01/14/asynchrone-kommunikation-mit-http-feeds-jochen-christ.html)
+- [Stefan Tilkov, Martin Eigenbrodt, Silvia Schreier, Oliver Wolf:
+  REST und HTTP: Entwicklung und Integration nach dem Architekturstil
+  des Web](https://rest-http.info/)
+- [Soziotechnischer Stammtisch mit Eberhard Wolff](https://zoom.us/meeting/register/kreYzajKRuuK5BeWyyw6sQ)
+- [Virtueller Kaffee mit Eberhard](https://swaglab.rocks/virtueller-kaffee/eberhard/)
+
+## Zusammenfassung
+
+REST ist mehr als JSON über HTTP. Eberhard Wolff erklärt in dieser Folge
+allein, was REST als Architekturstil ausmacht und warum sich REST für
+die Integration von Systemen eignet. Dazu kommen Antworten auf Fragen
+aus dem Chat und auf Kommentare von LinkedIn. Die Folge begann wegen
+eines Problems mit dem Setup später als geplant.
+
+### Drei Arten, verteilt zu kommunizieren
+
+Vor REST stellt Eberhard die Alternativen vor. Remote Procedure Calls
+(RPCs) machen Methodenaufrufe über das Netzwerk. Der Vorteil: Ein Aufruf
+im Netz sieht aus wie ein lokaler Aufruf, niemand muss sich an ein neues
+Programmiermodell gewöhnen. Genau das ist laut Eberhard auch das
+Problem. Netzwerkkommunikation kann ausfallen, ist langsamer, und Daten
+müssen serialisiert werden. Eberhard hält den Ansatz deshalb für „so ein
+bisschen medium gut“. Beispiele reichen von Sun RPC über CORBA und SOAP
+bis gRPC.
+
+Messaging überträgt dagegen explizit Nachrichten und wartet nicht
+unbedingt auf eine Antwort. Ein Message Broker übernimmt die Nachricht
+und kann den Empfang bestätigen lassen. So geht Messaging mit der
+Unzuverlässigkeit des Netzwerks um, was Eberhard angemessen findet.
+Beispiele sind MQ Series, RabbitMQ und Kafka.
+
+REST ist weder RPC noch Messaging, sondern ein dritter, fundamental
+anderer Ansatz.
+
+### Woher REST kommt
+
+REST steht für Representational State Transfer. Roy Fielding hat in
+seiner Dissertation die Konzepte hinter dem Web beschrieben, die Tim
+Berners-Lee nicht explizit aufgeschrieben hatte. Die Folge überträgt
+diese Konzepte auf die Integration von Systemen.
+
+### Ressourcen, Repräsentationen und ein festes Vokabular
+
+Eine Ressource ist über eine URI eindeutig adressierbar, etwa
+software-architektur.tv. Eine Ressource kann mehrere Repräsentationen
+haben. Ein Browser sagt im Accept-Header, welche Bildformate er
+verarbeiten kann. Dasselbe lässt sich verallgemeinern: Einen Kunden gibt
+es als HTML zum Ansehen, als JSON zum Verarbeiten und in verschiedenen
+JSON-Formaten, je nachdem, welche Informationen jemand braucht.
+
+HTTP bietet ein festes Vokabular: GET liest, PUT schreibt, POST legt an,
+DELETE löscht. Das klingt nach CRUD wie in einer Datenbank. Eberhard
+hält das für ein wichtiges, vielleicht fundamentales Missverständnis.
+Wer auf einer Webseite bestellt, legt mit POST eine Bestellung an und
+startet damit eher einen Geschäftsvorgang mit einem Zustand. Später
+zeigt die Seite, dass die Bestellung ausgeliefert ist. Ressourcen sind
+also oft Prozesse und keine Datensätze. Weil das Vokabular fest ist,
+muss man ein System anders aufteilen als in der Objektorientierung, wo
+jede Klasse eigene Methoden hat.
+
+### Zustandslosigkeit, Caching und Idempotenz
+
+HTTP ist zustandslos: Jeder Request ist in sich abgeschlossen, anders
+als bei FTP, wo die Sitzung sich das Verzeichnis merkt. Ein GET ist safe
+und darf keine Zustandsänderung erzeugen, deshalb kann ein Cache ihn
+beantworten. Ein POST erzeugt eine neue Ressource und lässt sich nicht
+cachen. DELETE ist idempotent: Wer es wiederholt, bekommt dasselbe
+Ergebnis. Nach einem Fehler kann man es also einfach noch einmal
+versuchen, einen POST nicht.
+
+Im Chat kam die Frage, wie REST zustandslos sein und gleichzeitig den
+Zustand ändern kann. Eberhards Antwort: Die Zustandslosigkeit ist eine
+Aussage über das Netzwerkprotokoll, die Änderung betrifft den Zustand
+auf dem Server.
+
+### Hypermedia und HATEOAS
+
+Hypermedia ist für Eberhard vielleicht das zentrale Element des Webs, im
+Kern schlicht Links. Ein Link kann ins Leere gehen, eine zentrale
+Datenbank für gültige Links gibt es nicht. Stattdessen gibt es
+Redirects, so wie bei den alten Adressen der Folgen auf
+software-architektur.tv.
+
+HATEOAS steht für Hypermedia as the Engine of Application State. Die
+Seite einer Bestellung enthält je nach Zustand andere Links: stornieren,
+solange die Ware im Lager ist, die Annahme verweigern, wenn sie
+unterwegs ist, zurückschicken, wenn sie angekommen ist. Das geht auch
+mit JSON. Ein Client kann so entdecken, was er mit einer Ressource tun
+kann.
+
+Das Richardson Maturity Model teilt REST in Ebenen: POST für alles, dann
+getrennte Ressourcen, dann die Verben, dann Links. Maturity-Modelle
+findet Eberhard eigentlich schwierig. Hier aber meint Eberhard: Wer REST
+machen will, sollte auf Ebene 3 sein, denn ein Web ohne Links ergibt
+wenig Sinn.
+
+### Was REST für Integration bringt
+
+Das Buch von Stefan Tilkov zu REST war für Eberhard ein Augenöffner.
+Damals machten viele Leute SOAP. Für die Integration nennt Eberhard vor
+allem diese Vorteile:
+
+- Links entkoppeln Teams. Wer nur eine URI weitergibt, muss wenig
+  wissen. Das Team dahinter kann ändern, was es will, und mit Redirects
+  sogar umziehen.
+- Content Negotiation macht die Darstellung flexibel. Ein Team bekommt
+  ein eigenes Datenformat, alte Clients bekommen weiter das alte.
+- HTTP und JSON sind in jeder Programmiersprache verfügbar. Das hilft
+  bei heterogenen Systemen.
+
+HTTP Feeds, Thema einer früheren Folge mit Jochen Christ, erlauben
+asynchrone Kommunikation: Der Client holt den Feed regelmäßig mit GET,
+so wie ein Podcast-Player. Schwierig wird es, wenn genau eine von
+mehreren Instanzen eine neue Bestellung verarbeiten soll. Das löst
+Messaging einfacher.
+
+### Kommentare und Fragen
+
+Ein Kommentar auf LinkedIn fragte zurück, ob jemand, der von REST
+spricht, JSON über HTTP meine. Für Eberhard ist das der Kern des
+Problems: REST ist unverstanden. Es geht darum, Systeme mit Hypermedia
+und HATEOAS zu strukturieren. Derselbe Kommentar meinte, Eberhard sei
+REST gegenüber kritischer als Stefan Tilkov. Eberhard weiß nicht, welche
+Kritik gemeint ist, und hält REST für einen sinnvollen Ansatz. Ein
+weiterer Kommentar nannte Zustandslosigkeit ein wichtiges
+Architekturprinzip. Eberhard ist da nicht sicher, weil die
+Zustandslosigkeit im Protokoll steckt und Cookies trotzdem Zustand
+erlauben. Einen Einkaufswagen in einer HTTP-Session hält Eberhard für
+eine Fehlmodellierung: Er gehört dauerhaft gespeichert, die Identität in
+ein Cookie.
+
+Die nächste Folge kommt live von den IT-Tagen, mit einem Quiz zu
+Aussagen über Software-Architektur von einer KI oder einem Menschen.
+
+## Stichpunkte
+
+### Kernaussagen
+
+- REST ist mehr als JSON über HTTP. Das große Problem von REST ist laut Eberhard, dass es unverstanden ist.
+- Verteilte Kommunikation geht auf drei Arten: RPC, Messaging und REST. REST ist weder RPC noch Messaging, sondern ein fundamental anderer Ansatz.
+- RPCs machen Aufrufe über das Netzwerk so transparent wie lokale Aufrufe. Weil das Netzwerk ausfallen kann und langsamer ist, hält Eberhard diesen Ansatz für „so ein bisschen medium gut“.
+- Messaging überträgt explizit Nachrichten, asynchron und mit hoher Zuverlässigkeit. Eberhard findet das angemessen für Netzwerkverkehr.
+- REST steht für Representational State Transfer. Roy Fielding hat die Konzepte des Webs in seiner Dissertation beschrieben und verallgemeinert.
+- Ressourcen sind über URIs eindeutig adressierbar und können mehrere Repräsentationen haben, etwa HTML zum Ansehen und JSON zum Verarbeiten.
+- HTTP hat ein festes Vokabular aus GET, PUT, POST und DELETE. Das ist kein CRUD: Ein POST legt oft einen Geschäftsvorgang mit Zustand an, etwa eine Bestellung.
+- HTTP ist zustandslos. Weil ein GET keine Zustandsänderung erzeugen darf, lässt er sich cachen. Weil DELETE idempotent ist, lässt es sich nach einem Fehler wiederholen.
+- Hypermedia, im Kern Links, ist für Eberhard vielleicht das zentrale Element des Webs. Links können ins Leere gehen, Redirects fangen Umzüge ab.
+- HATEOAS heißt: Welche Links eine Ressource anbietet, hängt von ihrem Zustand ab. Eine Bestellung im Lager bietet „stornieren“, eine angekommene „zurückschicken“.
+- Wer REST machen will, sollte laut Eberhard im Richardson Maturity Model auf Ebene 3 sein, also Links verwenden. Darunter macht man eigentlich etwas anderes.
+- Für Integration hilft REST auf mehreren Wegen: Links entkoppeln Teams, Content Negotiation erlaubt eigene und alte Datenformate, HTTP und JSON gibt es in jeder Programmiersprache.
+- HTTP Feeds ermöglichen asynchrone Kommunikation. Soll genau eine von mehreren Instanzen eine Nachricht verarbeiten, ist Messaging einfacher.
+- Einen Einkaufswagen in der HTTP-Session hält Eberhard für eine Fehlmodellierung. Er gehört dauerhaft gespeichert.
+
+### Behandelte Fragen
+
+- Welche Alternativen gibt es zu REST, und was unterscheidet RPC und Messaging?
+- Was meint die Frage im Chat mit „Methode“ auf der OO-Ebene und auf der Internetebene?
+- Woher kommt REST, und was sind Ressourcen und Repräsentationen?
+- Warum ist REST nicht dasselbe wie CRUD?
+- Wie kann REST zustandslos sein und gleichzeitig den Zustand ändern?
+- Was bedeutet HATEOAS, und warum gehören Links zu REST?
+- Wie hilft REST bei der Integration heterogener Systeme?
+- Wann sind HTTP Feeds sinnvoll, und wo stoßen sie an Grenzen?
+- Ist Zustandslosigkeit ein wichtiges Architekturprinzip, und gehört Zustand in die HTTP-Session?
+
+### Glossar
+
+- **RPC (Remote Procedure Call)**: Methodenaufruf über das Netzwerk, der wie ein lokaler Aufruf aussieht
+- **Messaging**: explizites Übertragen von Nachrichten, ohne unbedingt auf eine Antwort zu warten
+- **Message Broker**: Software, die für die Nachricht verantwortlich ist, sobald sie sie übernommen hat
+- **REST (Representational State Transfer)**: Architekturstil, der die Konzepte des Webs beschreibt
+- **Ressource**: etwas, das über eine URI eindeutig adressierbar ist, etwa eine Webseite oder eine Bestellung
+- **Repräsentation**: Format, in dem eine Ressource ausgeliefert wird, zum Beispiel HTML oder JSON
+- **Content Negotiation**: Der Client sagt im Accept-Header, welche Repräsentation er erwartet
+- **Safe**: Eine Operation wie GET erzeugt keine Zustandsänderung
+- **Idempotent**: Wer die Operation mehrmals ausführt, erhält dasselbe Ergebnis, zum Beispiel bei DELETE
+- **ETag**: eine Art Prüfsumme, an der ein Client erkennt, ob sich eine Ressource geändert hat
+- **HATEOAS (Hypermedia as the Engine of Application State)**: Die vorhandenen Links zeigen, in welchem Zustand sich eine Ressource befindet und was man mit ihr tun kann
+- **HAL (Hypertext Application Language)**: legt fest, wie man Links in JSON und XML darstellt
+- **Richardson Maturity Model**: Modell mit den Ebenen 0 bis 3, das angibt, wie weit ein System REST nutzt
+- **HTTP Feed**: Dokument, das ein Client regelmäßig per GET abholt, um neue Einträge zu finden
+
+## Transkript
+
+In dieser Folge spricht Eberhard Wolff allein: ein Vortrag über REST als Ansatz für Integration, dazu Antworten auf Fragen aus dem Chat und auf Kommentare von LinkedIn. Vor der Begrüßung und nach der Verabschiedung läuft je ein kurzer Einspieler, ebenfalls gesprochen von Eberhard Wolff.
+
+Die Links hinter jedem Zeitstempel springen zu dieser Stelle im Video (YouTube und PeerTube). Für den Podcast (MP3) gibt es keinen Link, weil Player in dieser Datei ungenau springen.
+
+### Einspieler: soziotechnischer Stammtisch
+
+[0:00:01] Am 12.01. um 18:30 Uhr mache ich den soziotechnischen Stammtisch. Wir wollen in lockerer Runde alles zum Thema Soziotechnik und soziotechnische Systeme diskutieren. Bringt gerne eure Themen, Fragen und Herausforderungen mit. Ich freue mich auf euch.
+
+### Begrüßung
+
+[0:00:23] So, dann herzlich willkommen zu einer weiteren Episode von Software-Architektur im Stream. Sorry, dass es etwas länger gedauert hat. Ich hatte ein deutliches und massives Problem mit meinem Setup hier und hoffe, dass es jetzt funktioniert. Ich habe jetzt ehrlich gesagt das Audio nicht nochmal geprüft. Also Feedback bezüglich des Audios ist sehr willkommen. Dann, genau, worum geht es? Es geht um das Thema REST als eine Möglichkeit, Integration zu betreiben.
+
+### Erste Alternative: Remote Procedure Calls
+
+[0:00:59] Und bevor ich jetzt da sozusagen einsteige, genau in dieses REST-Thema, ist halt erst mal die Frage: Also, wir reden halt letztendlich über verteilte Kommunikation. Und eine von den Sachen, die ich halt immer wichtig finde, ist, sich halt Gedanken darüber zu machen, was eigentlich die Alternativen sind. Also wenn wir halt irgendwie sagen, wir wollen halt REST benutzen, dann gibt es ja verschiedene Alternativen, wie wir auch sonst miteinander kommunizieren können. Und eine von diesen Alternativen ist halt RPCs, also Remote Procedure Calls.
+
+[0:01:32] Das ist halt ein Ansatz, bei dem man … bei dem meiner Ansicht nach so ein bisschen die Basis ist, dass wir sagen, naja, wir wollen halt verteilt kommunizieren und wir haben ja innerhalb von lokalen Systemen sowas wie Methodenaufrufe und jetzt sehen wir halt irgendwie Methodenaufrufe und machen die halt über das Netzwerk. Das heißt, der Hauptvorteil dort ist, dass wir halt dadurch transparent kommunizieren können. Also es gibt keinen Unterschied zwischen dem, was halt im Netzwerk passiert, und das, was halt lokal passiert.
+
+[0:02:08] Und dadurch muss man sich eben nicht umgewöhnen an ein neues Programmiermodell. Das ist gleichzeitig so ein bisschen halt das Problem. Das Netzwerk, was halt dazwischen liegt, kann eben zu Schwierigkeiten führen. Netzwerkkommunikation kann ausfallen. Die Remote-Procedure-Calls sind langsamer. Dinge müssen halt serialisiert werden, müssen halt über die Leitung geschickt werden und so weiter und so weiter. Sodass eigentlich, würde ich halt behaupten, dieser Ansatz so ein bisschen medium gut ist, ist so mein Gefühl, weil es eben dazu führt, dass man eine Transparenz schafft, wo vielleicht eine Transparenz gar nicht so sinnvoll und notwendig ist.
+
+[0:02:45] In diesem Bereich gibt es ganz viele Technologien, also so Klassiker sind sowas wie Sun RPCs aus den 80ern, sowas wie DCE, Distributed Computing Environment, CORBA, 90er, dann vor allem eben SOAP über HTTP. Das ist so ein bisschen das, was in den 2000ern passiert ist, und jetzt zum Beispiel sowas wie gRPC. Ich würde sagen, auf der Abstraktionsebene, auf der wir uns hier bewegen, ist das halt sozusagen alles dasselbe.
+
+### Chat: Methode im Programm und im Netz
+
+[0:03:14] Der Whoyou Gonnacall schreibt: Ich höre Methode immer zweimal, Methode auf der OO-Ebene und auf der Internetebene. Kannst du da nochmal drauf eingehen? Also wir haben hier eben einen Aufruf über das Internet oder über das Netzwerk. Das ist eben ein Remote Procedure Call und das andere ist eben ein lokaler Aufruf innerhalb eines Systems. So und für Entwicklung sieht das eben beides gleichmäßig aus.
+
+### Zweite Alternative: Messaging
+
+[0:03:38] Gut, das ist also die eine Möglichkeit, das heißt, wir haben irgendwie die Möglichkeit, RPC zu machen. Die andere Möglichkeit ist Messaging zu machen. Messaging bedeutet, dass ich explizit eine Nachricht übertrage und nicht unbedingt auf eine Antwort warte. Was halt bedeutet, das ist ein anderes Paradigma als Methodenaufruf. Ich werde also jetzt in meinem Programm sagen, okay, ich baue hier eine Nachricht zusammen, ich schicke die halt irgendwie irgendwohin, und das kann eben nicht einfach einen Wert zurückgeben, so wie ich das von Methoden vielleicht irgendwie gewohnt bin, sondern ich muss dann eben schauen, dass ich diese Nachricht explizit übertrage, und ich werde typischerweise nicht auf Antwort warten.
+
+[0:04:17] Ich kann zwar Rücknachrichten übertragen und Antworten übertragen, aber das ist dann eben etwas, was irgendwie getrennt passiert, wo ich jetzt also sage, okay, wenn ich diese Nachricht losschicke, dann kriege ich halt irgendwann eine Antwort, während beim RPC habe ich eben einen Methodenaufruf und kriege halt potenziell ein Ergebnis einfach zurückgeliefert und kriege dadurch eben sofort dann meine Ergebnisse eben zurück. Beim Messaging gerade das nicht, da müsste ich also eine Antwortnachricht zurückschicken. Ich finde das eigentlich angemessen für Netzwerkverkehr, weil im Netzwerk habe ich eben das Problem, dass ich nicht zuverlässig übertragen kann, und diese Mechanismen, Messaging, geben mir eine Sicherheit.
+
+[0:05:04] Ich kann eben die Nachricht mit einer hohen Zuverlässigkeit übertragen, weil ich eben an der Stelle, wo der Message Broker – dieses Stück Software, was also für die Nachricht verantwortlich ist – die Nachricht übernommen hat, kann der irgendwie sagen, okay, ist die Nachricht wirklich angekommen, kann sich das bestätigen lassen und darüber halt eine hohe Zuverlässigkeit erreichen. Und zum anderen ist das Ganze eben auch asynchron, das heißt also, ich rechne damit, dass die Nachricht irgendwann übertragen wird und nicht sofort.
+
+[0:05:32] Es ist eben ein anderes Programmierparadigma, als das halt der Fall wäre beim RPC, wo ich im Prinzip sofort erwarte, dass irgendetwas getan wird. Hier habe ich eben etwas, wo ich halt dann irgendwann die Nachricht übertragen bekomme, und dadurch kann ich eben mit der Unzuverlässigkeit des Netzwerks umgehen. Deswegen finde ich Messaging eigentlich einen schönen Ansatz. Gibt es auch schon sehr lange. MQ Series ist so das, was ich halt so kenne, was vielleicht das älteste ist, was ich kenne. Und dann haben wir halt, also das ist halt auch auf Mainframes üblich, und wir haben heutzutage sowas wie zum Beispiel RabbitMQ oder Kafka.
+
+### REST ist ein dritter Ansatz und kommt aus dem Web
+
+[0:06:15] Und dann ist eben das Thema heute eigentlich REST. Und REST ist halt weder ein RPC noch ist es Messaging, das heißt, es ist ein dritter Ansatz. Das heißt also auf der Ebene von: Worüber reden wir eigentlich, was machen wir hier gerade, ist eben REST tatsächlich etwas anderes als Messaging und auch etwas anderes als RPCs. Und deswegen ist es eben ein fundamental anderer Ansatz und es lohnt sich, darüber zu diskutieren. Woher kommt das Ganze? REST ist ein Akronym, steht für Representational State Transfer und ist das Konzept des Webs, also und zwar eben reverse engineered und verallgemeinert.
+
+[0:07:00] Das heißt, das Web, als Tim Berners-Lee insbesondere sich halt Gedanken darüber gemacht hat, ist eben etwas, was entstanden ist als ein Ansatz, wie wir mit der Kommunikation eben im Web aufbauen können. Und dahinter sind da bestimmte Konzepte, die aber nicht so explizit damals der Tim Berners-Lee aufgeschrieben hat, sondern die sind dann eben reverse engineered und das geht halt zurück auf den Roy Fielding, der in seiner Dissertation im Prinzip gesagt hat, okay, also wir haben eben das Web, da sind Technologien drin, sowas wie zum Beispiel Links oder HTTP, und da sind halt bestimmte Konzepte hinter und diese Konzepte nenne ich Representational State Transfer und dadurch können wir überhaupt so eine Diskussion führen, wie wir sie jetzt führen werden.
+
+[0:07:47] Also wie kann ich zum Beispiel eine Integration von Computersystemen ähnlich strukturieren wie eben im Web? Und das ist genau das, was ich in dieser Episode diskutieren möchte. Das heißt also, dieses Konzept des Webs, das wollen wir jetzt nehmen und wir wollen es halt für Maschinenkommunikation benutzen und dafür lohnt sich eben REST als eine allgemeinere Abstraktion, als etwas, was uns irgendwie sagt, wie wir so was machen sollen.
+
+### Ressourcen und URIs
+
+[0:08:16] So, was sind jetzt die Konzepte, die der Roy Fielding rausgefunden hat? Also eine Sache sind Ressourcen. Das heißt also, wenn wir uns das Web angucken, also zum Beispiel gibt es so was wie http://software-architektur.tv, da oben steht es auch. Und das ist eben eine Ressource, die ich jetzt eindeutig adressieren kann über so eine URI, also über einen Universal Resource Identifier, also inklusive Protokoll, wo ich also sage, HTTP, darüber gebe ich das Protokoll an und dann gebe ich eben an, welche Ressource ich genau meine.
+
+[0:09:01] Wenn ich jetzt diese Ressource nehme, nicht, software-architektur.tv, dann lande ich eben bei der Webseite von Software-Architektur und kann sie dadurch halt eindeutig identifizieren. Und genau, also die Ressourcen … kommen gerade in Frage … können eben Webseiten sein, meinetwegen auch Anwendungen und was auch immer.
+
+### Eine Ressource, mehrere Repräsentationen
+
+[0:09:25] Diese Ressourcen können prinzipiell unterschiedliche Repräsentationen haben. Das ist etwas, was im Web gebaut worden ist, um damit umzugehen, dass irgendwie ein Browser jetzt bestimmte Datenformate vielleicht nicht verarbeiten kann. Also es gibt ja sowas wie PNG oder JPEG oder so verschiedene Bildformate und ein Browser kann jetzt im Accept-Header sagen, dass der Browser dazu in der Lage ist, irgendwelche bestimmten Repräsentationen von Bildern zum Beispiel eben zu verarbeiten und bestimmte andere eben nicht. So, und dann kann ich eben hingehen und kann sagen, okay, ich mache jetzt einen Request, also zum Beispiel, und versuche halt eine Ressource zu bekommen, also ein Bild, und ich gebe das Bild halt in der Repräsentation zurück, die dem Browser halt sozusagen genehm ist.
+
+[0:10:16] Und das können wir natürlich verallgemeinern und abstrahieren. Das heißt also, es hält uns niemand davon ab zu sagen, nicht, diese Webseite software-architektur.tv kommt irgendwie per Default eine HTML-Seite zurück. Wir können jetzt theoretisch ein System bauen, wo zum Beispiel diese Webseite auch als irgendwas anderes, also die Information dort zum Beispiel als ein JSON-Dokument zurückgegeben wird. Das macht dann insbesondere Sinn, wenn ich zum Beispiel bei einem Kunden spreche. Ich könnte jetzt also sagen, okay, den Kunden gibt es halt als HTML, den Kunden gibt es halt als, damit man eben die Kundendaten direkt sehen kann, den gibt es dann als JSON, damit man das also mal schnell verarbeiten kann.
+
+[0:10:51] Und ich kann darüber hinaus noch weitergehen und kann jetzt sagen, okay, ich habe bestimmte JSON-Formate, je nachdem, welche konkreten Informationen ich von irgendeinem Kunden benötige. Und diese verschiedenen Repräsentationen, das ist eben eingebaut einer Ressource, die habe ich jetzt im Protokoll und in REST im Allgemeinen drin.
+
+### Ein festes Vokabular: GET, PUT, POST, DELETE
+
+[0:11:10] Ein wichtiger Punkt dabei ist, dass diese, also ich kann Ressource auch anlegen oder vielleicht sollte ich darauf erst mal angehen, also eingehen: Was kann ich jetzt eigentlich mit Ressource machen? Ich habe also innerhalb von HTTP ein festes Vokabular. Also ich kann sagen GET, dann kriege ich halt diese Ressource. Ich kann sagen PUT, dann schreibe ich halt dort irgendetwas hin. Also ich könnte jetzt sagen, PUT swaglab.rocks/customer/42, dann schreibe ich eben für den Kunden 42 irgendwie ein Datum hin.
+
+[0:11:48] Ich kann auch sagen POST, POST auf so eine URI wie swaglab.rocks/customer, da erzeuge ich eine neue Ressource. Ich kann mit DELETE die löschen. Und dort kann ich also mit diesen Ressourcen irgendetwas tun, die halt irgendwie umsetzen, und habe da jetzt die Möglichkeit, Ressourcen zum Beispiel mit POST anzulegen.
+
+### Ein Missverständnis: REST ist kein CRUD
+
+[0:12:14] So, und ihr seht gleich, glaube ich, ein wichtiges und vielleicht fundamentales Missverständnis. Also wenn man sich das halt irgendwie anschaut, dann hört sich das ja ein bisschen an wie so CRUD-Operationen: create, read, update, delete. Also ich kann irgendwie was anlegen, das ist halt POST. Ich kann was lesen, das ist sowas wie ein GET. Ich kann was ändern, das ist ein PUT oder ein PATCH. Und ich kann etwas löschen, das heißt also, ich habe im Wesentlichen diese CRUD-Operationen.
+
+[0:12:38] Und die sind ja so ein bisschen allgemeingültig, das habe ich ja zum Beispiel auch in der Datenbank. In der Datenbank habe ich also irgendwelche Tabellen und lege da halt irgendwelche Sachen an. Also ist REST eigentlich etwas, was so ein bisschen riecht wie ein Format, mit dem ich halt einfach Daten anlegen und verwalten kann. Ich würde behaupten, wenn man sich anguckt, wie Webseiten funktionieren, ist das offensichtlich falsch. Also, was ich bei einer Webseite eben mache, ist, dass ich zum Beispiel beim Post eine Bestellung anlege.
+
+[0:13:13] Und das bedeutet, dass ich einen Geschäftsprozess starte. Also ich habe irgendwie ein Formular, irgendwas, wo ich jetzt sage, okay, nee, das will ich ja tatsächlich kaufen. Und dann erstelle ich darüber eben eine neue Bestellung, und das ist eine Ressource, aber das ist eher etwas so wie ein Geschäftsvorgang, und der hat zum Beispiel einen Zustand. Also wenn ich jetzt die Bestellung einfach anlege und halt sage, mit POST: Ich brauche eine neue Bestellung, dann kriege ich halt wahrscheinlich auf dem Web so eine Ansage wie: Hey, Bestellung haben wir halt irgendwie bekommen, und wir kümmern uns jetzt darum, du kriegst halt bald eine Bestätigung.
+
+[0:13:47] Nach einiger Zeit steht dann da vielleicht sowas wie: Hey, die Bestellung ist jetzt halt ausgeliefert, hat irgendeinen Zustand, und so weiter und so weiter. Das heißt, ich habe da eine, ich kann unter den Ressourcen so etwas wie einen Geschäftsprozess verstehen, den ich mit einem POST anlegen kann, den ich dann eben mit einem GET den aktuellen Zustand bekomme und so weiter und so weiter. Und das ist dann eben kein CRUD in dem Sinne, sondern es ist eben eigentlich dann die Möglich- oder ist eben ein Prozess, der da gestartet wird.
+
+[0:14:21] Und das ist, glaube ich, so ein bisschen so ein Fehler, der häufig im mentalen Konzept von oder im mentalen Modell von REST existiert, dass das eben letztendlich CRUD ist, so wie irgendwie SQL CRUD ist, aber das ist eben etwas anderes. Das ist eben nicht nur einfach das Anlegen von Ressourcen oder so etwas.
+
+### HTTP ist zustandslos
+
+[0:14:44] Ach so, genau. HTTP, sollte ich vielleicht noch kurz sagen, ist zustandslos in dem Sinne, dass ich eben eine Operation mache, ein GET, POST, PUT, DELETE, und das halt in sich abgeschlossen ein Ding ist, was ich halt tue. Gegenbeispiel für etwas, was eher zustandsbehafteter ist, ist FTP, wer das noch kennt, das File Transfer Protocol. Da ist es eben so, dass ich mich einlogge, ich wechsle halt in ein Verzeichnis, ich hole eine Datei, ich lese eine Datei und da habe ich einen Zustand, da habe ich nämlich das Verzeichnis, in dem ich gerade bin.
+
+[0:15:21] Das ist so, wie wenn ich auch in der Kommandozeile halt laufe und jetzt irgendwie sage, ich gehe in ein Verzeichnis, ich editiere dort irgendeine Datei, mache da halt irgendetwas. Und das bedeutet halt, dass ich bei HTTP einen in sich isolierten Request habe, der dann einfach ausgeführt wird und nicht irgendwie so eine längere Sitzung. Ich kann über so etwas wie Cookies natürlich irgendwie so eine Art Zustand haben. Und ich kann halt auch in HTTP-Headern etwas mitschicken und darüber eben sagen: Also das hier ist irgendwie der Kontext, in dem ich mich bewege. Ich kann zum Beispiel über ein Cookie sowas machen, dass ich eben nachweise, wer ich eigentlich bin.
+
+### Caching und Idempotenz
+
+[0:16:05] Und das ist halt sozusagen die Zustandslosigkeit, die führt dann auch noch dazu, dass ich dort bestimmte Dinge einführen kann. Also ich kann zum Beispiel sagen, dass ich eben ein Caching relativ einfach einbauen kann. Also einmal ist es halt so, dass ich mich nicht unbedingt darauf verlassen kann, dass ich tatsächlich mit der originären Ressource spreche. Das ist eine Vorbedingung für Caching. Und dann ist es darüber hinaus so, dass bestimmte Operationen safe sind in dem Sinne, dass sie keine Zustandsänderung erzeugen dürfen.
+
+[0:16:46] Das heißt, ein GET-Request darf keine Zustandsänderung erzeugen. Das heißt, ein GET-Request kann ich eben cachen, weil ich, wenn der eine Zustandsänderung hätte, dann müsste ich tatsächlich zu dem eigentlichen System zurückgehen und halt sagen: Nein, mach das bitte. Wenn ich halt sage, das ist keine Zustandsänderung, kann ich halt einfach das aus einem Cache bedienen. Gegensatz dazu wäre zum Beispiel eine POST-Operation. Eine POST-Operation erzeugt eine neue Ressource. Das ist offensichtlich ein Seiteneffekt oder eine Wirkung.
+
+[0:17:15] Das kann ich nicht cachen, ein GET kann ich cachen. Und darüber, dass ich halt diese Zusicherung habe, dass also bestimmte Operationen safe sind, eben keine Seiteneffekte haben, darüber kann ich jetzt eben einen Cache einbauen in dieses System. Und die andere Garantie, die sowas halt haben kann, eine Operation ist, dass sie idempotent ist. Das heißt, wenn ich es mehrmals mache, ist dasselbe Ergebnis da. Typischerweise ein Beispiel ist halt DELETE. Wenn ich halt DELETE mache, ist die Ressource eben gelöscht.
+
+[0:17:47] Wenn ich nochmal DELETE mache, ist die Ressource immer noch gelöscht. Ich kann das also beliebig häufig machen. Und das ist deswegen relevant, weil ich dadurch eben Dinge nochmal versuchen kann und eben sagen kann, okay, das hat vielleicht nicht funktioniert, ich habe einen Fehler bekommen, aber weil ich halt weiß, dass es idempotent ist, kann ich es halt beliebig häufig machen. Das heißt, ein DELETE kann ich einfach wiederholen, im Gegensatz zu einem POST. Bei einem POST wird immer eine neue Ressource angelegt.
+
+[0:18:12] Das heißt, da weiß ich eben, dass es eben nicht idempotent ist und ich kann es nicht einfach nochmal neu versuchen. So, und das sind Dinge, die da halt hilfreich sind. Bezüglich Caching wäre vielleicht noch ein Hinweis, dass ich eben in HTTP auch einmal mit Timestamps, also mit Last Modified oder mit so einer Art, ich sage jetzt mal, Prüfsumme eben feststellen kann, ob ich einen bestimmten Zustand bereits kenne. Also ich kenne den Zustand dieser Ressource von vor zehn Minuten, ich kenne den Zustand dieser Ressource mit diesem ETag und darüber kann ich jetzt Caching machen und kann dann sagen, wenn da sich nichts geändert hat, dann brauchst du sie mir auch nicht zu geben. Und ich kann eben auch sagen, ich möchte die Ressource nur dann überschreiben per PUT, wenn sich da in der Zwischenzeit nichts geändert hat.
+
+### Fragen zu Zustand und HATEOAS
+
+[0:18:58] Das ist tatsächlich, ach so, genau. Und also Frage hier im Chat ist halt: Wie kann REST zustandslos sein – HTTP ist zustandslos, das Protokoll ist zustandslos, das heißt, die Requests sind halt in sich abgeschlossen – und gleichzeitig eine Zustandsänderung bewirken? Naja, die ändern eben den Zustand auf dem Server, und die Zustandslosigkeit von HTTP ist eben eine Aussage über das Netzwerkprotokoll. Der Zustand, den REST ändert, ist eine Aussage über den Zustand, der auf dem Server ist. Genau. Ein anonymer LinkedIn-User sagt, er oder sie möchte mehr über HATEOAS erfahren. Dazu kommen wir noch. Das ist meiner Ansicht nach eines der Highlights von REST und ein Thema, was wir heute auch diskutieren werden.
+
+### Ressourcen statt Methoden
+
+[0:19:58] Nochmal sozusagen zurück. Das, was also REST jetzt im Prinzip sagt, ist: Ich habe ein festes Protokoll. Das heißt, ich habe halt POST, PUT, DELETE, solche Geschichten, und ich habe jetzt mehr Ressourcen, und ich versuche damit die gesamte Welt zu erschlagen. Das ist etwas anderes als das, was ich bei einer beispielsweise objektorientierten Programmiersprache machen würde. Bei einer objektorientierten Programmiersprache definiere ich Klassen, und diese Klassen haben Methoden. Das heißt, ich kann unterschiedliche Methoden eben dort für jede Klasse angeben.
+
+[0:20:29] Das kann ich bei REST genau nicht. Da habe ich halt ein festes Vokabular. Und das ist eben, also ist sozusagen erst mal eine Beobachtung und ist halt vielleicht ganz spannend, weil man, wenn man sozusagen aus einem objektorientierten Kontext kommt, wahrscheinlich sich die Frage stellt: Okay, wie kann das denn überhaupt jemals funktionieren? Ich muss eben das System anders aufteilen. Ich muss es halt in Ressourcen aufteilen, und ich muss mir halt überlegen, wie ich diese Ressourcen eben mit … dadurch halt die Geschäftslogik ausdrücke. Ich hatte es vorhin gesagt, das bedeutet eben, dass zum Beispiel ich so etwas habe wie eine Bestellung, und eine Bestellung ist dann eben ein Geschäftsprozess, den ich anstoße über einen POST und so weiter und so weiter.
+
+### Hypermedia: Links
+
+[0:21:14] So, ja genau. Ein weiteres, glaube ich, ganz wichtiges und vielleicht sogar mit das Zentralelement von dem Web ist halt Hypermedia. Und Hypermedia ist eigentlich nur ein, oder das Kernelement davon sind halt schlicht Links. Und Links sind ja nun Dinge, die uns halt im Web tagtäglich beschäftigen und halt verfolgen und einfach dafür sorgen, dass wir halt von einer Webseite zu einer anderen kommen, und zwar eigentlich zu relativ beliebigen. Retrospektiv ist es, glaube ich, schwer vorstellbar, dass das irgendwie anders funktionieren sollte, wie es jetzt funktioniert, wo es also zum Beispiel so ist, dass ein Link potenziell ins Leere gehen kann.
+
+[0:22:11] Also wenn ich irgendwann auf den Trichter kommen sollte, Software-Architektur im Stream irgendwie vom Netz zu nehmen, dann ist es eben so, dass ein Link, der halt auf software-architektur.tv oder irgendeine andere URI innerhalb von dieser Website geht, ins Leere geht. Und das ist eben sozusagen einfach die Art und Weise, wie das Web aktuell funktioniert.
+
+### Keine zentrale Link-Datenbank, aber Redirects
+
+[0:22:38] Das könnte man anders machen. Also ich könnte halt auch sagen, es gibt irgendwo eine zentrale Infrastruktur, die jetzt irgendwie sagt, hier sind halt die Links und ich garantiere halt, dass Links tatsächlich gültig sind. Also wenn ich zum Beispiel auf die Idee kommen würde und würde sagen, software-architektur.tv wird halt umbenannt, nicht in Software-Architektur im Stream oder so, dann könnte ich das tun. Ich könnte halt sagen, es ist nicht mehr software-architektur.tv, sondern ich könnte sagen, es ist software-architektur-stream.
+
+[0:23:08] Dann habe ich halt irgendwie auch ein Problem und die Links gehen halt ins Leere. Da könnte mir eine zentrale Datenbank helfen, die jetzt sagt, also du meinst halt dieses Ding hier, also irgendeine Folge von Software-Architektur im Stream, und wenn du die halt haben möchtest, dann geh halt dorthin und nimm halt dort, findest du dann diese Ressource. Ich könnte versuchen, so eine zentrale Datenbank aufzubauen, und das hätte halt den Vorteil, dass ich halt garantieren kann, dass die Ressourcen tatsächlich da sind.
+
+[0:23:40] Das würde halt Umzüge vereinfachen, solche Geschichten. Das hat HTTP genau nicht getan. Wir haben stattdessen Links, und diese Links können ins Leere laufen, sind also dort ein bisschen sozusagen chaotisch. Aber ich habe Redirects. Und wir haben tatsächlich bei Software-Architektur im Stream vor einiger Zeit, bei den Folgen war es irgendwie so, dass wir gesagt haben, dass es bisher so war, dass da das Datum war und dann hat irgendwie einfach Folge irgendeine Nummer .html. Und die sozusagen natürliche URI von einer Folge ist jetzt mittlerweile, hat sie als Letztes nicht mehr Folge irgendeine Nummer .html, sondern sie hat so eine Kurzfassung von dem Titel der Folge, was halt etwas ist für Search Engine Optimization. So, und jetzt ist natürlich die Frage: Da draußen sind halt ganz viele Links auf irgendwelche Episoden, die haben immer noch das alte Schema benutzt, also sozusagen Folge irgendeine Zahl .html, und da gibt es halt einen Redirect.
+
+[0:24:36] Und damit ist das halt irgendwie gelöst, und das bedeutet, dass es eben flexibel ist und dieses Konzept sich im Web einfach sehr stark bewährt hat, obwohl es eben so ist, dass halt Links potenziell ins Leere gehen können und es eben nicht so ist, dass da diese zentrale Infrastruktur ist.
+
+### Wie Links aussehen und woher sie kommen
+
+[0:24:57] In HTML gibt es irgendwie einen Tag dafür, dieses href, und dann gibt es halt irgendwie einen Link. Es gibt die Hypertext Application Language, das ist HAL heißt die, für JSON und XML, die halt sagt, wie man in JSON und XML Links darstellen möchte. Ich bin versucht zu sagen, also wie soll ich sagen, es macht natürlich Sinn, sowas zu standardisieren, aber eben dieses Konzept selber bedeutet eigentlich nur, dass ich irgendwo eine URI habe und dann halt über diese URI irgendwohin laufen kann, was halt bedeutet, dass halt also dieses href-Tag vielleicht gar nicht so der Punkt ist, sondern eben die Möglichkeit, diese Links auch zum Beispiel per E-Mail zu verschicken oder so und darüber halt irgendwie Links auf die Reihe zu bekommen.
+
+[0:25:42] So, und vielleicht an der Stelle noch sozusagen historisch, also es gab schon vorher so Ideen mit Links und Verlinkung, nicht? SGML gab es beispielsweise oder auch HyperCard aus dem Apple-Universum, die halt versucht haben, dort dafür zu sorgen, dass man eben auch Links halt haben kann und Sachen halt untereinander eben verlinken kann. Aber diese Verteilung über verschiedene Server, das ist etwas, was irgendwie originär das Web dann definiert.
+
+### HATEOAS
+
+[0:26:26] So, und jetzt kommen wir zu der Frage, die vorhin nämlich schon mal rangekommen ist, das ist irgendwie HATEOAS. Und HATEOAS ist, glaube ich, so ein bisschen vielleicht der Bereich, wo aufgrund der Benamung schon Menschen so einen gewissen Respekt haben und halt sagen: Wow, das ist irgendwie ein komisches Konzept und ein schwieriges Konzept. Das ist ein Akronym auch wieder, und das Akronym steht halt für Hypermedia as the Engine of Application State. Und wenn ich, auch das ist etwas, was … sich eigentlich aus dem Web direkt ergibt.
+
+[0:27:05] Das heißt, wenn ich jetzt eine Bestellung aufbaue mit einem POST, also ich habe irgendein Formular und ich jetzt eben sage, okay, ich habe halt dieses Formular abgeschickt und es ist eine neue Bestellung halt daraus geworden, dann habe ich eine URI, unter der ich halt den Zustand dieser Bestellung erfahren kann, also eine Webseite. So, und da steht halt irgendwie vielleicht drin, okay, die Bestellung hat unser Lager noch nicht verlassen. Dann gibt es da vielleicht einen Link, der sagt, okay, jetzt kannst du die Bestellung noch einfach stornieren und kannst halt sagen, es ist noch nicht aus dem Lager raus.
+
+[0:27:39] Das heißt, wir stornieren das halt und es ist halt irgendwie nichts passiert. Wenn es aus dem Lager rausgeht, dann wird da wahrscheinlich ein Link sein, der sagt, ich möchte gerne die Annahme verweigern. Das geht dann vielleicht noch. Wenn es tatsächlich bei mir angekommen ist, dann kann ich es halt irgendwie zurückschicken. Das heißt also, wenn ich halt so eine Seite habe, die zum Beispiel eine Bestellung repräsentiert, dann ist es aus meiner Sicht relativ natürlich, dass ich dort irgendwie Links habe, abhängig davon, was ich jetzt gerade mit dieser Bestellung noch tun kann, was wiederum von dem Zustand im Lebenszyklus abhängig ist.
+
+[0:28:09] Also kann ich das noch stornieren oder muss ich es zurückschicken oder was ist eigentlich dort der Stand? Und das ist eben der Hintergrund von HATEOAS. HATEOAS sagt halt, je nachdem, also sagt eben, dass diese Existenz von Links etwas darüber sagt, in welchem Zustand ich halt innerhalb des Lebenszyklus von irgendetwas bin. Und das geht natürlich auch mit JSON oder irgendwas anderem. Das heißt, ich kann jetzt irgendwie sagen, okay, hier ist die Bestellung als JSON-Dokument, da ist halt ein Link und dieser Link sagt jetzt, wenn du es halt stornieren willst, dann stornier es halt oder schick es zurück oder was auch immer.
+
+[0:28:50] Und da sind wir wieder bei dem Thema mit: Die Ressourcen, die wir haben, sind eben nicht unbedingt sozusagen CRUD-Sachen, also nicht einfache Datensätze, sondern eben sowas wie Geschäftsprozesse, die ich dann eben über HATEOAS in einem bestimmten Zustand habe, und darüber kann ich jetzt schauen, was ich halt weitermache. In dem Kontext ist vielleicht, glaube ich, ganz spannend, diese Geschichte mit – oder vielleicht nochmal einen Schritt zurück. Das bedeutet auch zum Beispiel, dass ein Client jetzt prinzipiell entdecken kann, welche Dinge der eigentlich mit einem bestimmten Datum machen kann. Das heißt also, wenn ein bestimmter Link da ist, kann da eben irgendwas mit der Ressource gemacht werden oder sonst irgendwie nicht. Das bedeutet, dass ich darüber den Client sozusagen steuern kann.
+
+### Das Richardson Maturity Model
+
+[0:29:44] Es gibt in dem Kontext dieses Richardson Maturity Model, was halt versucht zu sagen, auf welcher Ebene man sich in Bezug auf REST gerade befindet. Und Ebene 0 ist irgendwie das, dass ich halt POST für alles mache. Das ist eben das, was sowas wie SOAP oder gRPC machen, die also im Wesentlichen sagen: Jede Operation, die halt über das Netzwerk geht, geht halt über einen POST, und ich könnte genauso gut sozusagen auch direkt dort einen Socket benutzen. Ich benutze halt nur HTTP, weil das irgendwie als Protokoll überall verwenden kann oder weil das halt vielleicht irgendwie in Firewalls durchgeht oder wie auch immer.
+
+[0:30:35] Und dann gibt's, also das ist der Level 0, was halt im Prinzip sagt: Ich benutze keins von diesen Features, die REST tatsächlich ausmachen. Dann gibt's halt, der erste Level wäre, dass ich tatsächlich Ressourcen habe, dass ich also differenziere und sage: Okay, es gibt halt sowas wie eine Bestellung, es gibt vielleicht ein Feedback-Formular, es gibt irgendwie Kunden oder wie auch immer. Bei Level 0 könnte ich halt einfach sagen, es gibt halt nur eine URI, unter der alle Aufrufe halt laufen.
+
+[0:31:06] Bei 1 hätte ich jetzt eben tatsächlich unterschiedliche Ressourcen. Bei 2 nutze ich dann tatsächlich die Verben, also ich benutze halt irgendwie GET, POST, DELETE und so weiter und so weiter. Und bei 3 verwende ich dann eben tatsächlich Links. Ich finde das mit den Maturity-Models immer ein bisschen eigentlich schwierig, weil die halt den Drang ausdrücken, möglichst hoch zu kommen, und das kann vielleicht unangemessen sein, tatsächlich so mature zu sein und halt irgendwie auch aufwendig. Ich würde in diesem spezifischen Fall sagen, dass man tatsächlich eigentlich, wenn man halt REST machen möchte, auf dieser Ebene 3 sein möchte, weil man auf den Ebenen darunter eben was anderes macht.
+
+[0:31:48] Also Ebene 0 ist eigentlich RPCs, Ebene 1 ist eigentlich RPCs mit getrennten Ressourcen, Ebene 2 immerhin Verben, aber erst durch Ebene 3 kriege ich halt diese Links hin. Und wenn man sich halt am Internet orientiert, also ein Internet ohne Links oder ein Web ohne Links, sollte ich sagen, also wir reden ja über das Web, nicht über das Internet allgemein, macht halt wenig Sinn. Und so finde ich es halt auch schwierig, mir vorzustellen, dass halt REST ohne Links viel Sinn macht, wenn man es eben tatsächlich nutzen möchte, insbesondere für Integration.
+
+[0:32:24] Also der Grund, warum das Internet oder das Web so erfolgreich ist, ist eben, weil wir verschiedene Systeme relativ leicht miteinander integrieren können, wenn wir diese Herausforderung auch bei unseren eigenen Systemen … lösen wollen, dann sollten wir irgendwie auch den kompletten Werkzeugkoffer benutzen. Genau. Jetzt muss ich mal kurz schauen. Das war also HATEOAS. Ich hoffe, dass das sozusagen als Erklärung ausreichend war.
+
+### REST für Integration: das Buch von Stefan Tilkov
+
+[0:33:00] Jetzt ist so ein bisschen die Frage: Was bedeutet das jetzt für Integration? Also warum ist das ein Konzept, was meiner Ansicht nach für die Integration von Systemen sehr hilfreich ist? Und genau das hatte ich noch nicht erwähnt, ich glaube, ich erwähne es jetzt mal. Es gibt halt dieses Buch. Ich habe noch die erste Auflage von Stefan Tilkov, der ja bedauerlicherweise verstorben ist, zu diesem REST-Thema. Und das war für mich so ein bisschen der Augenöffner, weil das Buch eben im Wesentlichen geschrieben hat, okay, also wir können irgendwie mit diesem Web ansetzen, Systeme integrieren. Das ist vielleicht eine gute Idee. Und damals war es irgendwie so, dass wir noch sehr viele Leute halt irgendwie SOAP gemacht haben, und da war das eben tatsächlich ein ziemlich starker Augenöffner.
+
+### Vorteil: Links entkoppeln Teams
+
+[0:33:54] Und was nützt uns das für die Integration von IT-Systemen? Eine Sache habe ich gerade eben gesagt: HATEOAS. Ich kann also jetzt durch Links sagen, was halt mit anderen Ressourcen machbar ist. Dadurch habe ich eine Flexibilität. Der Client kann also entdecken, welche Dinge der Client mit einer Ressource machen kann, und das ist, glaube ich, schon mal sozusagen ein Vorteil. Allgemein sind Hyperlinks für Integration natürlich super, weil was ich jetzt machen kann, ist: Ich kann jetzt also sagen, okay, ich habe hier eine Bestellung, ich bin verantwortlich dafür, Bestellungen auf die Reihe zu bekommen, und ich habe einen Link, und dieser Link hat Details zum Beispiel für den Kunden oder für die Bezahlung oder was auch immer, und den schicke ich jetzt mit.
+
+[0:34:42] Und ich muss davon nicht viel wissen außer dieser URI. Vielleicht kann ich die sogar noch selber zusammenbauen. Und das bedeutet dann, dass eben ein anderes Team, was verantwortlich ist für Bezahlung, Kunden oder sonst irgendetwas, unter dieser URI beliebige Dinge machen kann, ohne sich mit mir zu koordinieren. Und das ist für Integration in heterogene Systeme, glaube ich, sehr, sehr hilfreich. Und das ist auch einer der Vorteile des Webs. Also wenn irgendjemand irgendeine Folge von Software-Architektur im Stream referenziert hat, mehr müssen die darüber nicht wissen, müssen sich nicht anmelden.
+
+[0:35:22] Ich kann jetzt die Webseite beliebig ändern. Ich habe die Webseite sogar umgezogen auf eine andere URL. Ich habe aber immer noch eine Rückwärtskompatibilität auf die alte URL. Ich könnte jetzt die Webseite komplett neu designen. Das gilt irgendwie für Integration genauso. Ich könnte jetzt also komplett andere Daten zurückgeben und könnte dann mein System komplett anders aufbauen. Ich muss nur dafür sorgen, dass eben die Links gültig bleiben. Noch nicht mal das muss ich, weil ich kann dann Redirects rausschicken, kann darüber halt sagen: Komm halt bitte an diese Adresse, da findest du die aktuellen Informationen. Das ist also etwas, was für eine Integration sehr mächtig ist und sehr hilfreich.
+
+### Vorteil: flexible Darstellung
+
+[0:36:01] Dann ist ein anderer Teil, der, glaube ich, da sehr hilfreich ist, ist diese flexible Darstellung. Das heißt, ich kann jetzt mich hinstellen und kann sagen, okay, ich habe hier eine Darstellung (unverständlich) von einer Bestellung, die ich halt extra für irgendein Team mir ausgedacht habe und für dieses Team halt umsetze. Gut. So, jetzt kommt irgendwie das nächste Team und sagt, diese Darstellung ist halt irgendwie doof, ich brauche eine andere. Das kann ich sehr einfach machen, indem ich eben sage, okay, schickt mir halt im Accept-Header einen anderen Datentyp, den ihr halt erwartet, und dann schicke ich euch die Daten halt in dem Format, wie ihr sie gerne haben möchtet.
+
+[0:36:44] Dann ändern wir das. Also wir bauen irgendwie ein Datenformat 2.0 von irgendeiner dieser beiden Versionen. Das können wir halt auch einfach darüber erledigen, dass wir halt Content Negotiation haben. Und da sind wir halt beliebig flexibel. Und das bedeutet, dass halt zum einen die Evolution eines Datenformats sehr einfach ist, indem ich halt über Content Negotiation das neue Datenformat eben entsprechend umsetze. Und es ist darüber hinaus so, dass ich auch Rückwärtskompatibilität anbieten kann. Das heißt, ich kann eben dafür sorgen, dass alte Clients, die halt ein altes Datenformat haben wollen, immer noch weiter funktionieren, indem ich eben verschiedene Datenformate anbiete. Das ist, glaube ich, auch extrem hilfreich und eine gute Sache.
+
+### Vorteil: HTTP und JSON gibt es überall
+
+[0:37:24] So, und das führt, und dann habe ich eben noch den Vorteil, dass HTTP universell irgendwie nutzbar ist. Das ist irgendwie in jeder Programmiersprache eigentlich direkt zugreifbar. Und so ein JSON-Dokument zu parsen ist eigentlich auch in jeder Programmiersprache machbar mittlerweile, sodass ich da eben tatsächlich alle möglichen heterogenen Systeme miteinander integrieren kann. Und das ist so ein bisschen das, was halt, glaube ich, den Wert ausmacht und dafür sorgt, dass wir da sehr gut eine Integration eben von heterogenen Systemen auf die Reihe bekommen.
+
+### HTTP Feeds für asynchrone Kommunikation
+
+[0:38:06] So ein bisschen noch darüber hinaus. Also wir haben vor längerer Zeit eine Episode gemacht mit dem Jochen Christ über das Thema HTTP Feeds. Was man also jetzt außerdem noch machen kann, ist, dass man halt über HTTP Feeds so eine Art asynchrone Kommunikation baut. Also Feeds sind ein Konzept, was auch wieder bei Software-Architektur im Stream zum Beispiel genutzt wird. Das heißt, wenn man halt den Podcast abonniert, abonniert man halt einen Feed. So, und dieser Feed ist halt ein großes XML-Dokument.
+
+[0:38:49] Da stehen die einzelnen Episoden drin mit einem Link auf das jeweilige MP3, sodass man es runterladen kann. Das ist ja jetzt irgendwie ein bisschen weird, zu sagen, dass man da etwas subscribt, weil eigentlich subscribt man da gar nicht. In Wirklichkeit ist es eben so, dass man öfter mal ein GET-Request macht und halt über den GET-Request dann jeweils ein neues Feed-Dokument bekommt und darüber jetzt herausfinden kann, dass es halt eine neue Podcast-Episode gibt.
+
+[0:39:21] Und das kann ich jetzt auch benutzen, um eine … in so einem Integrationsszenario. Das heißt, ich kann einen Feed anbieten, in dem eben alle Bestellungen drin sind. Und wenn es eine neue Bestellung gibt, dann hole ich mir den Feed und habe dort eine neue Bestellung drin. Und darüber kann ich eine asynchrone Verarbeitung hinbekommen. Das heißt also, irgendjemand kann halt diesen Feed subscriben und kann jetzt sagen, okay, wenn da halt ein neues Datum ist, dann mache ich irgendetwas mit dieser neuen Bestellung.
+
+[0:39:49] Und man kann da auch wieder sowas zum Beispiel machen wie Content Negotiation. Das heißt, man kann jetzt in dem Feed sagen, hier findest du weitere Details, also einen Link angeben, und dann unter diesem Link kriegt man die entsprechenden Details in irgendeiner Form, wie man sie halt braucht, über Content Negotiation. So, und das ist auch eben wieder ein Konzept, mit dem man eine Integration hinbekommen kann.
+
+### Grenzen von Feeds
+
+[0:40:15] Ich muss gestehen, also die Episode dreht sich halt um Standard für solche Feeds. Ich bin nicht sicher, ob man sowas tatsächlich braucht. Man kann sowas auch sich selber überlegen und dann – also sprich, nicht, ein eigenes JSON-Format sich ad hoc überlegen und damit halt irgendwie arbeiten. Es gibt dann so ein paar diffizile Probleme da. Also zum Beispiel ist es halt so, dass ich, wenn ich den Feed anbiete und ich jetzt zum Beispiel sicherstellen will, dass exakt eine Instanz irgendwo eine neue Bestellung verarbeitet, dann muss ich irgendwie diese Instanzen synchronisieren.
+
+[0:40:51] Also ich kriege halt irgendwie den Feed, mehrere Instanzen stellen möglicherweise fest, dass es dort eine neue Bestellung gibt. Dann muss ich irgendwie dafür sorgen, dass eben nur eine dieser Instanzen dafür sorgt, dass diese neue Bestellung tatsächlich verarbeitet wird. Die anderen Instanzen dürfen das eben nicht tun. Das ist mit Messaging einfacher gelöst, weil man da einfach sagen kann: Diese Nachricht soll exakt eine Instanz irgendwie mal empfangen, und dann sorgt das Messaging-System, dass eben exakt eine Instanz diese Nachricht halt bekommt. Über HTTP habe ich vor einiger Zeit auch mit meinem Kollegen Lucas gesprochen. Ich verlinke das auch nochmal. Da sind halt noch viele, viele weitere Dinge, über die man halt reden kann.
+
+### Kommentare von LinkedIn: REST ist mehr als JSON über HTTP
+
+[0:41:40] Es gab noch ein paar Sachen im Vorfeld bei LinkedIn. Also der Peter Fichtner hatte einen Kommentar hinterlassen und hatte geschrieben: Meine Standardantwort, wenn jemand von REST spricht, du meinst JSON over HTTP, oder? Das ist das Erste, was ich eigentlich sagen wollte. Gerade für ein Integrationsszenario sind sowas wie Links oder HATEOAS Dinge, die halt notwendig sind, um diese Integration vernünftig hinzubekommen. Das heißt, es geht eben gerade nicht darum, nur über HTTP JSON-Dokumente auszutauschen. Das nützt einem da sozusagen wenig.
+
+[0:42:21] Eigentlich bin ich dann eher bei sowas Ähnlichem wie RPC möglicherweise. So, und dann hat er weitergeschrieben: Bin gespannt, Eberhard Wolff, in dem Gespräch mit Stefan standest du … in den Gesprächen mit Stefan, also, nicht, Stefan Tilkov, standest du REST ja meist kritisch gegenüber, also zumindest kritischer als Stefan. Also Stefan ist einer von den Menschen, die halt ganz viel über REST gesagt haben. Ich bin gar nicht, also wie soll ich sagen, ich bin nicht sicher, was mit meiner Kritik gemeint ist.
+
+[0:42:57] Ich finde das insgesamt einen sinnvollen und guten Ansatz, um halt Systeme irgendwie aufzubauen. Das große Problem, was eben REST hat, und das kriegt man hier halt, glaube ich, auch irgendwie mit, ist, glaube ich, dass es unverstanden ist. Also dass halt irgendwie gesagt wird, okay, ich habe irgendwie HTTP, über HTTP kann ich jetzt irgendwie JSON austauschen, und das ist es dann im Wesentlichen. Nee, das ist es halt irgendwie gerade nicht. Es geht halt darum, dass man mit sowas wie Hypermedia, HATEOAS und so weiter halt Systeme strukturieren kann.
+
+### Ist Zustandslosigkeit ein Architekturprinzip?
+
+[0:43:29] Der Slamet Vidodo hat da auch geschrieben, wenn ich kurz meine, also auch unter LinkedIn auch ein Kommentar, wenn ich kurz meine Perspektive ergänzen darf: REST ist meiner Meinung nach mehr als nur JSON über HTTP. Genau. Es geht auch um wichtige Architekturprinzipien wie Zustandslosigkeit. Ja, also wie Zustandslosigkeit und Hypermedia. Hypermedia finde ich tatsächlich zentral. Die Zustandslosigkeit haben wir ja vorhin diskutiert, ist eigentlich etwas, was halt im Protokoll drin ist. Und auch da kann man jetzt darüber diskutieren, ob das halt so richtig richtig zustandslos ist, weil ich eben über sowas wie Cookies ja schon Zustand mit einbauen kann. Und ich habe irgendwie, also ich bin sozusagen nicht sicher, ob das halt ein so wichtiges Architekturprinzip ist. Was tatsächlich stimmt, genau, das ist vielleicht sozusagen ein Punkt. Jetzt, wo ich sozusagen darüber nachdenke.
+
+### HTTP-Sessions und der Einkaufswagen
+
+[0:44:37] Also es gibt tatsächlich noch ein Thema in Bezug auf den Zustand auf dem Server. Also es gibt irgendwie diese Idee, die halt insbesondere im Java-Universum halt existiert hat, wo man irgendwie gesagt hat, okay, wenn ich jetzt irgendwie über HTTP loslaufe, dann baue ich halt irgendwie eine Session auf und innerhalb dieser Session habe ich jetzt irgendwelche Informationen, die jetzt zum Beispiel, also man könnte zum Beispiel theoretisch auf die Idee kommen, dass der Einkaufswagen auf der Webseite ja ein Teil einer Session sein kann.
+
+[0:45:11] Also das heißt, ich logge mich irgendwie ein, ich hole irgendwas in den Einkaufswagen und das ist halt scheinbar ein Teil dieser Session. Ich halte das erst mal für eine Fehlmodellierung, weil eine typische E-Commerce-Webseite würde halt an der Stelle, wo man sich ausloggt und wieder einloggt oder auf einem anderen Rechner halt ist, dafür sorgen, dass man halt den Einkaufswagen so wieder vorfindet, wie man ihn auf dem anderen Rechner hinterlassen hat. Und auch wenn man sich ausgeloggt hat, findet man die Sachen in dem Einkaufswagen wieder, weil natürlich die E-Commerce-Webseite sagt: Das ist irgendwie eine Interessensbekundung, und ich möchte halt gerne diese Informationen speichern, ich möchte das irgendwie langfristig speichern.
+
+[0:45:52] Ich finde das auch benutzerfreundlicher. So, und das bedeutet halt, dass sowas eigentlich nicht wirklich etwas ist, was halt in der HTTP-Session etwas zu suchen hat. Andere Dinge, die halt in der HTTP-Session vielleicht drin sein könnten, zum Beispiel die Aussage, ich bin halt Eberhard Wolff, das würde ich halt irgendwie in ein Cookie reintun. Und deswegen sind so ein bisschen diese HTTP-Sessions eben aus dem Java-Universum beispielsweise Dinge, die ich eigentlich nicht umsetzen würde, sondern wo ich halt dann eigentlich versuchen würde, das halt persistent zu speichern oder halt in ein Cookie, aber nicht irgendwie da noch eine Session anzulegen. Ist aber, wie soll ich sagen. Ich glaube, das ist eine Wirrung einer bestimmten Implementierung von HTTP, die da halt rumgekommen ist.
+
+### Weitere Fragen und Verabschiedung
+
+[0:46:43] Ich weiß nicht, ob sonst noch Fragen … Also es sind viele Fragen, von denen ich nicht ganz so sicher bin, ob sie hilfreich sind. Ja, also das sind halt Fragen, die halt im Wesentlichen sich darum kümmern, wie man Webanwendungen baut und wie die halt in Containern laufen. Das ist, glaube ich, ein getrenntes Thema und nichts, was halt sozusagen, glaube ich, inhaltlich wahnsinnig spannend ist. Ja, dann würde ich eigentlich fast sagen, dass wir am Ende sind. Dann offensichtlich eine etwas kürzere Folge.
+
+[0:47:30] Ich bin aber tatsächlich, habe ich die wesentlichen Sachen, die ich halt erzählen wollte, auch erzählt. Die nächste Episode ist eine Live-Episode, die wir von den IT-Tagen aus machen. Das ist am Dienstag, und zwar, ich gucke noch mal kurz, steht aber auch irgendwie auf der Webseite, um 19:15 Uhr. Da geht es darum, Aussagen über Software-Architektur, die halt eine AI generiert hat, beziehungsweise die halt ein Mensch gesagt hat, die voneinander zu unterscheiden. Und da gibt es halt irgendwie einen kleinen lustigen Quiz, den wir da live machen werden und an dem ihr auch teilnehmen könnt, am Rechner.
+
+[0:48:18] Es gibt auch immer noch einen Rabatt für wer noch zu den IT-Tagen kommen will. Und die Episode machen Ralf, Lisa und ich gemeinsam. Da gibt es also eine Chance, auch die beiden noch mal wiederzusehen. Dann würde ich sagen, sind wir soweit durch. Ich bedanke mich für die Aufmerksamkeit und entschuldige mich nochmal für die technischen Schwierigkeiten und wünsche euch schon mal ein schönes Wochenende. Bis dahin und vielen Dank.
+
+### Einspieler: virtueller Kaffee
+
+[0:48:51] Suchst du nach Klarheit für deine Software-Architektur oder deine digitale Strategie? Dann lass uns reden. Ich bin Eberhard Wolff und ich biete euch einen kostenlosen virtuellen Kaffee an. In 60 Minuten analysieren wir eure konkreten Herausforderungen und finden Ansätze für eure nächsten Schritte. Kein Pitch, sondern echter fachlicher Austausch. Reserviert euch einfach einen …
