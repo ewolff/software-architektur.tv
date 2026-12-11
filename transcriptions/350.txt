@@ -150,7 +150,7 @@ geändert hat. Wer das verstanden hat, fragt zuerst nach dem
 Business-Grund. Ralf sieht die KI im Nachteil, weil ihr der Kontext
 der Folge fehlt.
 
-leven7343 fragt auf Twitch, ob ein Vergleich mit einer einmalig
+levent7343 fragt auf Twitch, ob ein Vergleich mit einer einmalig
 erzeugten Antwort repräsentativ ist, da man mit einem LLM meist
 schrittweise arbeitet. Ralf hält die Frage für valide. Mit mehr
 Kontext, etwa den Folgen selbst, würde das LLM die Antwort aber schon
@@ -211,7 +211,7 @@ Haltung von Bias: Eine Haltung beruht auf Prinzipien.
 - Was sind Self-contained Systems?
 - Ist es wichtiger, einen LLM-Text zu erkennen oder seinen Inhalt zu bewerten?
 - Denkt ein LLM? Kann eine KI Kunst erzeugen?
-- Ist der Vergleich mit einer einmalig erzeugten Antwort repräsentativ für die Arbeit mit LLMs? (Frage von leven7343 auf Twitch)
+- Ist der Vergleich mit einer einmalig erzeugten Antwort repräsentativ für die Arbeit mit LLMs? (Frage von levent7343 auf Twitch)
 - Bezieht eine KI Position, und ist das eine Haltung oder ein Bias?
 
 ### Glossar
@@ -708,7 +708,7 @@ Die Links hinter jedem Zeitstempel springen zu dieser Stelle im Video (YouTube, 
 
 ### Frage aus dem Chat: ein Prompt oder iterativ?
 
-**Eberhard Wolff:** [0:59:14] Gut, soll ich die Frage aus dem … genau. Also da bin ich tatsächlich gespannt, was du dazu sagst. Das kommt von leven7343 auf Twitch. Mich würde interessieren, ob die Antworten der LLMs aus einem einzelnen Prompt entstanden sind oder ob sie iterativ erarbeitet wurden. Ein Prompt ist die Antwort, ne? Genau. In der Praxis arbeitet man mit einem LLM doch meistens schrittweise auf ein Ziel hin, erweitert den Kontext, hinterfragt die Antworten und optimiert das Ergebnis. Ist ein Vergleich anhand einer einmaligen generischen Antwort daher überhaupt repräsentativ für die praktische Arbeit mit LLMs? Das fand ich jetzt eine spannende Frage.
+**Eberhard Wolff:** [0:59:14] Gut, soll ich die Frage aus dem … genau. Also da bin ich tatsächlich gespannt, was du dazu sagst. Das kommt von levent7343 auf Twitch. Mich würde interessieren, ob die Antworten der LLMs aus einem einzelnen Prompt entstanden sind oder ob sie iterativ erarbeitet wurden. Ein Prompt ist die Antwort, ne? Genau. In der Praxis arbeitet man mit einem LLM doch meistens schrittweise auf ein Ziel hin, erweitert den Kontext, hinterfragt die Antworten und optimiert das Ergebnis. Ist ein Vergleich anhand einer einmaligen generischen Antwort daher überhaupt repräsentativ für die praktische Arbeit mit LLMs? Das fand ich jetzt eine spannende Frage.
 
 **Ralf D. Müller:** [1:00:00] Also ich finde es eine sehr, sehr valide Frage. Der Kontext ist super wichtig. Und hätte das LLM zum Beispiel den Kontext der Episode gekannt, dann hätte sie vielleicht, hätte das LLM eben Nick Tune vielleicht auch nachgeschlagen, was so sein Feld ist, in dem er sich bewegt, welche Antworten er gibt und wäre in diese Richtung gegangen. Beziehungsweise eben der Kontext des aktuellen Projekts oder auch, ja, wenn man so ein Karpathy-LLM-Wiki als Second Brain betreibt, dann habe ich einen ganz anderen Kontext für das LLM, als wenn ich eben nur einen Single-Prompt, einen leeren Prompt abgebe.
 
