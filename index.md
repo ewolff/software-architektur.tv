@@ -40,11 +40,6 @@ Wir werden von einigen Konferenzen und Trainings unterstützt und haben auch Rab
 * [Soziotechnischer Stammtisch mit Eberhard Wolff](https://zoom.us/meeting/register/kreYzajKRuuK5BeWyyw6sQ)
   * 2027-01-12 18:30
 * [Training "kollaborative Modellierung" bei Socreatory](https://www.socreatory.com/de/trainings/cosmo).
-  * Code
-[SASTV](https://pretix.eu/socreatory/cosmo--online/redeem?voucher=SASTV&subevent=5245715) 20% auf den normalen Ticketpreis
-* [IT-Tage 2026](https://www.ittage.informatik-aktuell.de/index.html)
-  * 2026-12-07 - 10, Frankfurt
-  * Code: ITT26-SIS-352 (100 Euro Rabatt)
 
 ## Neueste Folgen
 
