@@ -1,0 +1,216 @@
+# Versatz der Zeitmarken von Folge 350, gemessen am 11.12.2026.
+# ab: Sekunde der Zeitmarke (YouTube). versatz: Sekunden, die im Medium dazukommen;
+# leer: Die Stelle fehlt dort.
+# Kein Eintrag fuer mp3: Variable Bitrate, Browser springen darin ungenau.
+# Stichproben an vier Folgen in Chromium (24.11.2026) lagen bis zu 17 s daneben.
+peertube:
+  - ab: 0
+    versatz:
+  - ab: 4
+    versatz: -4.86
+  - ab: 293.9
+    versatz: -5.4
+  - ab: 336.18
+    versatz:
+  - ab: 446
+    versatz: -114.4
+  - ab: 464.92
+    versatz:
+  - ab: 500
+    versatz: -143.54
+  - ab: 518.98
+    versatz:
+  - ab: 520
+    versatz: -144.56
+  - ab: 582.76
+    versatz:
+  - ab: 587
+    versatz: -149.32
+  - ab: 710.4
+    versatz: -149.86
+  - ab: 736.9
+    versatz:
+  - ab: 738
+    versatz: -151.6
+  - ab: 903.62
+    versatz:
+  - ab: 918
+    versatz: -163.34
+  - ab: 941
+    versatz:
+  - ab: 974
+    versatz: -197.06
+  - ab: 1100.52
+    versatz:
+  - ab: 1101
+    versatz: -197.92
+  - ab: 1156.92
+    versatz:
+  - ab: 1161
+    versatz: -202.66
+  - ab: 1177.16
+    versatz:
+  - ab: 1184
+    versatz: -208.36
+  - ab: 1219.42
+    versatz:
+  - ab: 1228
+    versatz: -214.08
+  - ab: 1248.88
+    versatz:
+  - ab: 1252
+    versatz: -217.84
+  - ab: 1259.82
+    versatz:
+  - ab: 1262
+    versatz: -220.74
+  - ab: 1278.44
+    versatz:
+  - ab: 1301
+    versatz: -233.26
+  - ab: 1310.3
+    versatz:
+  - ab: 1314
+    versatz: -237.5
+  - ab: 1360.86
+    versatz:
+  - ab: 1362
+    versatz: -239.46
+  - ab: 1379.4
+    versatz:
+  - ab: 1383
+    versatz: -243.16
+  - ab: 1621.04
+    versatz:
+  - ab: 1632
+    versatz: -254.34
+  - ab: 1947.92
+    versatz:
+  - ab: 1949
+    versatz: -256.1
+  - ab: 1955.12
+    versatz:
+  - ab: 1960
+    versatz: -261.54
+  - ab: 2128.3
+    versatz:
+  - ab: 2156
+    versatz: -287.26
+  - ab: 2163.28
+    versatz:
+  - ab: 2166
+    versatz: -290.76
+  - ab: 2259.3
+    versatz:
+  - ab: 2262
+    versatz: -293.54
+  - ab: 2275.02
+    versatz:
+  - ab: 2276
+    versatz: -295.2
+  - ab: 2294.12
+    versatz: -295.86
+  - ab: 2388.12
+    versatz:
+  - ab: 2389
+    versatz: -296.88
+  - ab: 3125.06
+    versatz:
+  - ab: 3126
+    versatz: -298.58
+  - ab: 3222.9
+    versatz:
+  - ab: 3227
+    versatz: -303.1
+  - ab: 3272.42
+    versatz:
+  - ab: 3279
+    versatz: -310.14
+  - ab: 3296.7
+    versatz:
+  - ab: 3298
+    versatz: -312.02
+  - ab: 3313.74
+    versatz:
+  - ab: 3316
+    versatz: -314.58
+  - ab: 3322.14
+    versatz:
+  - ab: 3326
+    versatz: -318.88
+  - ab: 3332.46
+    versatz:
+  - ab: 3335
+    versatz: -321.88
+  - ab: 3350.18
+    versatz:
+  - ab: 3357
+    versatz: -328.8
+  - ab: 3931.12
+    versatz:
+  - ab: 3944
+    versatz: -339.36
+  - ab: 4004.18
+    versatz:
+  - ab: 4008
+    versatz: -343.88
+  - ab: 4045.34
+    versatz:
+  - ab: 4108
+    versatz: -384.28
+  - ab: 4117.06
+    versatz:
+  - ab: 4120
+    versatz: -387.42
+  - ab: 4178.72
+    versatz: -387.88
+  - ab: 4242.06
+    versatz:
+  - ab: 4253
+    versatz: -399.58
+  - ab: 4266.66
+    versatz:
+  - ab: 4285
+    versatz: -415.88
+  - ab: 4326.84
+    versatz:
+  - ab: 4328
+    versatz: -417.28
+  - ab: 4424.06
+    versatz:
+  - ab: 4427
+    versatz: -419.62
+  - ab: 4483.54
+    versatz:
+  - ab: 4487
+    versatz: -423.18
+  - ab: 4495.88
+    versatz:
+  - ab: 4526
+    versatz: -445.98
+  - ab: 4716.82
+    versatz:
+  - ab: 4718
+    versatz: -448.02
+  - ab: 4742.24
+    versatz:
+  - ab: 4744
+    versatz: -450.02
+  - ab: 4803.82
+    versatz:
+  - ab: 4813
+    versatz: -459.56
+  - ab: 4822.68
+    versatz:
+  - ab: 4846
+    versatz: -474.6
+  - ab: 5003.96
+    versatz:
+  - ab: 5004
+    versatz: -475.1
+  - ab: 5349.58
+    versatz:
+  - ab: 5355
+    versatz: -480.96
+  - ab: 5372.06
+    versatz:
