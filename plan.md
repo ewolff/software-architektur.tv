@@ -8,4 +8,4 @@ description: Überblick über die geplanten Folgen
 
 |      Datum | Thema / Gäste                  |
 |-----------:|:-------------------------------|
-| 2027-01-08 | Golo Roden: Ist DDD zu elitär? |
+| 2027-01-15 | Golo Roden: Ist DDD zu elitär? |
